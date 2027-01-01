@@ -24,6 +24,8 @@ a { color: var(--orquidea); font-weight: 700; text-underline-offset: 3px; }
 .entrada { margin-top: 22px; max-width: 34ch; font-size: 1.25rem; line-height: 1.45; }
 .estado { margin-top: 28px; max-width: 38ch; }
 .portada a { color: var(--calendula); }
+.portada .abrir { display: inline-block; margin-top: 28px; padding: 15px 26px; border-radius: 14px; background: #FFC233; color: var(--tinta); font-size: 1.15rem; line-height: 1.3; text-decoration: none; }
+.portada .abrir:hover { background: var(--calendula); }
 .portada a:focus-visible { outline-color: var(--calendula); }
 
 .dia { background: var(--calendula); color: var(--tinta); border-radius: 22px; padding: 24px 22px 28px; }
