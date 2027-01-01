@@ -1,0 +1,65 @@
+@font-face { font-family: Bricolage; src: url(/bricolage-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/figtree-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/figtree-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+:root { --tinta: #2A1030; --orquidea: #8F1460; --calendula: #FFE3A1; --lila: #F3EDF4; --borde: #DDD3E0; --gris: #4F3F56; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 400 1.0625rem/1.55 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { font-family: Bricolage, system-ui, sans-serif; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+a { color: var(--orquidea); font-weight: 700; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 4px; }
+.ancho { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 20px; top: 12px; background: #fff; padding: 8px 12px; z-index: 1; }
+
+.cabecera { padding-block: 18px; }
+.cabecera a { display: inline-block; }
+.cabecera img { display: block; width: 156px; height: 40px; }
+
+/* Portada: la propuesta a la izquierda y un día de verdad a la derecha */
+.portada { background: var(--orquidea); color: #fff; }
+.portada .ancho { display: grid; gap: 40px; padding-block: 48px; }
+.portada h1 { font-size: clamp(2.6rem, 7vw, 4.75rem); letter-spacing: -0.02em; line-height: 1; }
+.entrada { margin-top: 22px; max-width: 34ch; font-size: 1.25rem; line-height: 1.45; }
+.estado { margin-top: 28px; max-width: 38ch; }
+.portada a { color: var(--calendula); }
+.portada a:focus-visible { outline-color: var(--calendula); }
+
+.dia { background: var(--calendula); color: var(--tinta); border-radius: 22px; padding: 24px 22px 28px; }
+.dia h2 { font-size: 1.5rem; }
+.elegir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.elegir button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--tinta); border-radius: 12px; background: transparent; color: inherit; font: 700 1rem Figtree, system-ui, sans-serif; cursor: pointer; }
+.elegir button[aria-pressed=true] { background: var(--tinta); color: var(--calendula); }
+.paradas { list-style: none; margin-top: 22px; padding: 0; }
+.paradas[hidden] { display: none; }
+.paradas li { position: relative; display: grid; grid-template-columns: 3.4rem 1fr; column-gap: 26px; padding-bottom: var(--hueco); }
+.paradas li::before { content: ''; position: absolute; left: calc(3.4rem + 7px); top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--orquidea); }
+.paradas li:not(:last-child)::after { content: ''; position: absolute; left: calc(3.4rem + 12px); top: 20px; bottom: -8px; width: 2px; background: var(--orquidea); }
+.paradas time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.paradas strong { display: block; }
+.paradas span { display: block; font-size: 1rem; line-height: 1.4; }
+
+.cosas { padding-block: 64px; }
+.cosas > h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); max-width: 18ch; }
+.cosas dl { margin: 32px 0 0; }
+.cosas dl > div { display: grid; gap: 6px; padding-block: 20px; border-top: 1px solid var(--borde); }
+.cosas dt { font: 700 1.3rem/1.25 Bricolage, system-ui, sans-serif; }
+.cosas dd { margin: 0; max-width: 60ch; color: var(--gris); }
+
+.texto { max-width: 680px; margin: 0 auto; padding: 32px 20px 72px; }
+.texto h1 { font-size: clamp(2.1rem, 6vw, 3rem); letter-spacing: -0.01em; }
+.texto h2 { margin-top: 40px; font-size: 1.4rem; }
+.texto p, .texto ol, .texto ul { margin-top: 12px; }
+.texto li + li { margin-top: 6px; }
+.texto .fecha { color: var(--gris); }
+
+.pie { background: var(--lila); }
+.pie .ancho { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 28px; }
+.pie a { padding-block: 8px; color: var(--tinta); }
+
+@media (min-width: 860px) {
+  .portada .ancho { grid-template-columns: 1fr minmax(0, 480px); gap: 64px; padding-block: 72px; align-items: start; }
+  .cosas { padding-block: 88px; }
+  .cosas dl > div { grid-template-columns: 20rem 1fr; }
+}
